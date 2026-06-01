@@ -1,7 +1,6 @@
-[README.md](https://github.com/user-attachments/files/28469531/README.md)
 # M2X Project Hub
 
-Project management app for M2X Energy: track projects, costs, schedule, daily reports, and per-project file attachments. Pre-loaded with Timber Ridge, Effingham, and Rumpke data drawn from your existing scope and proposal documents.
+Project management app for M2X Energy: track projects, costs, schedule, daily reports, and per-project file attachments. Ships as a clean template with no pre-loaded data — add your own projects from the UI.
 
 ## Features
 
@@ -89,18 +88,12 @@ m2x-project-hub/
         └── excel.js        SheetJS Excel exports
 ```
 
-## Reseeding data
+## Resetting data
 
-Pre-loaded project data only seeds on first load (controlled by an `m2x:init` flag in localStorage). To reseed, open the browser console and run:
-
-```js
-localStorage.removeItem('m2x:init');
-location.reload();
-```
-
-To also wipe uploaded files:
+This template starts empty. Everything you add is stored in the browser (small data in `localStorage`, files in `IndexedDB`). To wipe all locally stored data and start fresh, open the browser console and run:
 
 ```js
+localStorage.clear();
 indexedDB.deleteDatabase('m2x_files');
 location.reload();
 ```
